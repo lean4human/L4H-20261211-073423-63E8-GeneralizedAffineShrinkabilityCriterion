@@ -24,6 +24,30 @@
           "value": "判据通过基集与辅助点集的凸包归属关系，确定指定子集能否成为非平凡纤维。它也涵盖纤维外的点生成整个纤维的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The auxiliary set may be empty, and dimension zero or grounds of size one or two are permitted. Candidates of size zero, one or the whole ground cannot be nontrivial fibers by the source definition. An empty support cannot generate a ground root under disjointness.",
+        "correspondence": {
+          "conclusion": "The proposed coordinate test is necessary and sufficient for shrinkability. It requires the inside-root disjunction and the outside-root single-intersection replacement implication for every grounded root and minimal support.",
+          "correspondence": "The frozen statement reproduces the source closure relation and the size restrictions. The published closed-set equivalence encodes the resolution predicate exactly. The remaining formulas spell out a geometric characterization involving only the ground and auxiliary points.",
+          "definitions": "Definitions Three dot One and Three dot Seven define the resolution and shrinkability. Theorem Three dot Eight gives an equivalent closed-set predicate whose two clauses are reproduced in Lean. The target defines minimal supporting sets by inclusion minimality.",
+          "hypotheses": "The source and the Lean target quantify an arbitrary real finite-dimensional coordinate space, finite ground and auxiliary point sets, a nonempty ground disjoint from the hull of the auxiliary points, and each potentially shrinkable proper subset with at least two points.",
+          "reviewer": "site-review-fRhtBknjlatUCKtPcrA9SCCCmgqdpZxR8x8cg5hRVNA",
+          "scope": "The target covers the complete first question of item Seven. The empty auxiliary set specializes to Problem Four dot Seven. The second question in item Seven asks for primitivity of the whole geometry and has its own registered problem number.",
+          "source_statement": "The first question of item Seven in Section Six, printed page twenty-eight of the March 2021 arXiv version, asks to characterize the shrinkable subsets of the convex geometry determined by the two finite point sets in terms of those sets."
+        },
+        "dependencies": "The source representation theorem cited on page twenty-eight and the closed-set equivalence of Theorem Three dot Eight support the encoding. The target imports Mathlib for set operations, cardinalities and real convex hull. Formal elaboration and any proof are reserved for the server and topic CI.",
+        "domains": "All dimensions are natural numbers. Both point sets and all their considered subsets are in the same real coordinate space. The finiteness of the ground gives finiteness of the candidate and supporting subsets.",
+        "evidence": {
+          "audit_sha256": "0402a31373c1f2a6c2365c471a4dfb1f8ae6759e75c9a0a9225fe453c9de7416",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c19ecde804c5a64b88ef4ede19031d341c0bf7f9296b4981ed4a223d47a6a29a"
+        },
+        "nonvacuity": "Three noncollinear points with an empty auxiliary set have nontrivial proper candidates and all subsets closed. Collinear ground points can have minimal supports. Nonempty auxiliary points can generate a whole fiber from a disjoint minimal support.",
+        "preparer": "site-publication-2a6d6c197d52bf9f3da9b216f3c7e4842b0b8e4d",
+        "reviewer": "site-review-fRhtBknjlatUCKtPcrA9SCCCmgqdpZxR8x8cg5hRVNA",
+        "source_sha256": "2817ae069da6fcb9b81275dc0ee17ed9c7d53916d9ff812e7df52209e31ee35a",
+        "target_digest": "7922ee6e78304bf06c4fe17ba24f38348f9ff2be8750f6557c35835e666985c4"
+      },
       "source": {
         "authors": [
           "Domenico Cantone",
@@ -37,7 +61,7 @@
         "revision": "2a6d6c197d52bf9f3da9b216f3c7e4842b0b8e4d",
         "sha256": "2817ae069da6fcb9b81275dc0ee17ed9c7d53916d9ff812e7df52209e31ee35a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7922ee6e78304bf06c4fe17ba24f38348f9ff2be8750f6557c35835e666985c4"
     }
   }
