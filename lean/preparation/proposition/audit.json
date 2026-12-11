@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is permitted. The auxiliary set may be empty. Small ground sets have no size-admissible candidates.",
+      "clause": "ambient-and-auxiliary-domain",
+      "conclusion": "The asserted criterion is evaluated only on this explicitly quantified generalized affine representation.",
+      "definitions": "The coordinate space of functions from a finite index set to the real numbers represents real affine space of that dimension.",
+      "dependencies": "The source representation in item Seven supplies these assumptions. The real convex hull and finite-set predicates come from Mathlib.",
+      "hypotheses": "Both sets are finite, the ground is nonempty, its intersection with the real hull of the auxiliary set is empty, and the candidate lies in the ground.",
+      "nonvacuity": "Three distinct real points and an empty auxiliary set give admissible data. The ground consisting of one, two and three and the auxiliary set consisting of zero also satisfy disjointness.",
+      "quantifiers": "The dimension and both point sets are universally bound before their assumptions. The candidate subset is universally bound afterwards.",
+      "scope_and_credit": "The representation is credited to Kashiwabara, Nakamura and Okamoto as cited by the four paper authors on page twenty-eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is closed by the disjointness hypothesis. The ground itself is closed by hull extensivity.",
+      "clause": "closed-set-definition",
+      "conclusion": "The Lean equality is the paper equality with the intersection operands reversed, which is an equivalent formulation.",
+      "definitions": "The equality tests that intersecting the real convex hull of the union with the ground reproduces exactly the original set.",
+      "dependencies": "The affine representation statement on page twenty-eight and the real convex hull operation supply this definition.",
+      "hypotheses": "Under the ground and auxiliary hypotheses, the induced family is the finite convex geometry described on page twenty-eight. The equality entails containment in the ground.",
+      "nonvacuity": "The family contains both the empty set and the nonempty ground, so the closure tests genuinely range over closed sets.",
+      "quantifiers": "The closure test is defined for any ambient point set and is used for all candidate closed sets in the universal tests.",
+      "scope_and_credit": "The four authors use the earlier affine representation theorem in proposing their generalized question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty subsets, singletons and the whole ground are excluded by the source definition. Grounds with fewer than three points cannot contain a nontrivial proper fiber.",
+      "clause": "size-and-fiber-scope",
+      "conclusion": "The size hypotheses delimit exactly the potentially shrinkable subsets. Outside this range the source definition already rules out shrinkability.",
+      "definitions": "A shrinkable subset is a nontrivial fiber in a resolution with at least two base points, as in Definitions Three dot One and Three dot Seven.",
+      "dependencies": "Definitions Three dot One and Three dot Seven and the hypotheses of Theorem Three dot Eight justify the same size restriction.",
+      "hypotheses": "Every fiber is nonempty. At least one other fiber exists when the base has at least two points. Finiteness makes the cardinality comparisons exact.",
+      "nonvacuity": "A three-point ground has two-point proper subsets. Such a candidate can actually be a fiber, for example in a geometry with every subset closed.",
+      "quantifiers": "Every subset of the finite ground satisfying the two strict cardinality inequalities is covered by the equivalence.",
+      "scope_and_credit": "The size restriction is taken from the original authors and preserves all candidates that can answer item Seven, first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A disjoint first closed set satisfies removal trivially. The second closed set may meet the fiber in the empty set, in which case the assumed closed difference is unchanged.",
+      "clause": "shrinkability-equivalent-closed-set-tests",
+      "conclusion": "Removal concludes closedness of the difference. Replacement concludes closedness after adjoining the second closed set restricted to the fiber. Theorem Three dot Eight proves equivalence to the fiber definition.",
+      "definitions": "The local shrinkable predicate is the conjunction of the removal and replacement tests numbered S one and S two on source page twelve.",
+      "dependencies": "Theorem Three dot Eight on pages eleven through thirteen proves precisely this equivalence for finite convex geometries and the declared size range.",
+      "hypotheses": "Removal requires that the intersection with the candidate fiber differs from the entire fiber. Replacement requires a nonempty intersection and closedness after deletion.",
+      "nonvacuity": "For a geometry with every subset closed both tests hold. Other geometries may fail one of them, so the predicate is a genuine shrinkability test.",
+      "quantifiers": "The first condition ranges over every closed set. The second ranges over every ordered pair of closed sets within the same geometry.",
+      "scope_and_credit": "The closed-set characterization is a proved theorem of the original four authors. It is the left-hand definition used to formulate the requested further geometric criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty support cannot generate a root because of the ground disjointness assumption. A singleton support can occur with nonempty auxiliary set.",
+      "clause": "minimal-support",
+      "conclusion": "The strict-subset condition is expressed by subset containment and inequality, followed by nonmembership in the smaller real convex hull with the auxiliary set.",
+      "definitions": "A minimal support is ground-contained, avoids the root and generates that root in the presence of the same fixed auxiliary points.",
+      "dependencies": "The definition expands directly into membership of real convex hulls. No choice of minimal cardinality or affine independence is imposed.",
+      "hypotheses": "The root restriction is supplied by the succeeding universal implication. Support finiteness follows from containment in the finite ground.",
+      "nonvacuity": "Three collinear ground points with the middle point between the two outer points and empty auxiliary set give a genuine minimal support.",
+      "quantifiers": "The definition is applied to every root from the ground and every ambient support set. It universally excludes every proper subset of that support.",
+      "scope_and_credit": "This support terminology and the proposed criterion are the registration formulation of the original characterization question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If there are no minimal supports, the right-hand universal condition is true. This is appropriate for geometries with every subset closed.",
+      "clause": "criterion-quantification-and-direction",
+      "conclusion": "The biconditional requests necessity and sufficiency, so the proposed incidence test characterizes the specified subset completely.",
+      "definitions": "The left predicate denotes shrinkability by the preceding equivalent definition. The right predicate requires the conjunction of the two support conditions.",
+      "dependencies": "Theorem Three dot Eight identifies the left predicate with the original resolution notion. The supporting incidence predicates on the right are explicit.",
+      "hypotheses": "All previous finite ground, auxiliary disjointness, candidate containment and size hypotheses remain in force for both directions.",
+      "nonvacuity": "Minimal supports occur in finite collinear point sets, so the universal statement is not uniformly vacuous.",
+      "quantifiers": "Every ground root and every inclusion-minimal support for that root are quantified after the chosen subset and the common auxiliary set.",
+      "scope_and_credit": "Item Seven first asks for a characterization in terms of both point sets. The displayed biconditional is a proposed answer requiring verification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disjoint-support alternative allows a nonextreme index of the resolution. Partial intersection without full containment is excluded.",
+      "clause": "inside-root-condition",
+      "conclusion": "The Lean disjunction has the same grouping as the prose. The second alternative requires both disjointness and containment of the entire fiber in the hull.",
+      "definitions": "The first alternative is support containment. The second is disjointness of support and fiber together with generation of the entire fiber by the support and auxiliary points.",
+      "dependencies": "The source resolution condition R three permits a nonextreme index to require the whole fiber. Theorem Three dot Eight is valid without assuming atomisticity.",
+      "hypotheses": "The root and support meet the previously defined minimality constraints, with a fixed auxiliary set in every hull.",
+      "nonvacuity": "For ground points one, two and three on the real line with auxiliary point zero, the support consisting of three generates both one and two. This realizes the second alternative.",
+      "quantifiers": "The condition applies for every minimal support whenever its root belongs to the candidate fiber.",
+      "scope_and_credit": "The new alternative belongs to the registration criterion for the general question. The ordinary affine support criterion in the older dossier covers the empty-auxiliary special case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the support misses the fiber the implication is vacuous. Replacing the unique point by itself restores the initial support.",
+      "clause": "outside-root-replacement",
+      "conclusion": "The existential singleton witness and the nested universal replacement condition match the statement. The Lean union grouping is mathematically identical to the displayed hull formula.",
+      "definitions": "The singleton equality fixes the unique support intersection point. The hull is taken after removal of that point and insertion of the replacement, together with the same auxiliary set.",
+      "dependencies": "Minimal-support inclusion and the fixed real hull with auxiliary points supply the geometric test. The original question asks for an equivalent criterion.",
+      "hypotheses": "The antecedents require the root outside the fiber and the support intersection nonempty. No further geometric restrictions are imposed.",
+      "nonvacuity": "In the ordinary collinear three-point example with the two endpoints as candidate fiber, the outside middle root has a minimal support meeting both endpoints. The test detects this failure.",
+      "quantifiers": "For every outside root and minimal support meeting the candidate fiber, one intersection point exists and every point of the fiber is a valid replacement.",
+      "scope_and_credit": "This is the second condition of the registration formulation. Its ordinary affine version is covered by the earlier Problem Four dot Seven evidence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c19ecde804c5a64b88ef4ede19031d341c0bf7f9296b4981ed4a223d47a6a29a",
+  "repository": "lean4human/L4H-20261211-073423-63E8-GeneralizedAffineShrinkabilityCriterion",
+  "reviewer_operation": "site-review-fRhtBknjlatUCKtPcrA9SCCCmgqdpZxR8x8cg5hRVNA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original four authors explicitly pose the first question of item Seven on printed page twenty-eight of arXiv version one. The preceding paragraph fixes the finite point sets, nonempty ground, disjointness from the auxiliary hull and the family of closed sets. Definitions Three dot One and Three dot Seven and Theorem Three dot Eight supply exactly the nontrivial fiber size restriction and the two closed-set conditions. The frozen manuscript gives a complete proposed incidence characterization by all minimal supports, with separate inside-root and outside-root conditions and a biconditional. Every assumption, definition and conclusion is anchored below. The second question on primitivity and the older ordinary affine problems have different source coordinates and scope. The previous results are credited in the references as background. The proposed generalized criterion is the registration formulation and awaits a formal proof.",
+  "source_digest": "2817ae069da6fcb9b81275dc0ee17ed9c7d53916d9ff812e7df52209e31ee35a",
+  "target_id": "proposition"
+}

@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a nonnegative integer. Let $P,Q\\subseteq\\mathbb R^d$ be finite, with $P\\ne\\varnothing$ and $P\\cap\\operatorname{conv}_{\\mathbb R}(Q)=\\varnothing$. The auxiliary set $Q$ may be empty. Let $S\\subseteq P$ be arbitrary.",
+      "id": "ambient-and-auxiliary-domain",
+      "lean_fragment": "∀ (d : ℕ) (P Q : Set (Fin d → ℝ)),\n    P.Finite → Q.Finite → P.Nonempty → Disjoint P (convexHull ℝ Q) →\n    ∀ S : Set (Fin d → ℝ), S ⊆ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equip $P$ with the convex geometry whose closed sets are the subsets $A\\subseteq P$ satisfying $P\\cap\\operatorname{conv}_{\\mathbb R}(A\\cup Q)=A$.",
+      "id": "closed-set-definition",
+      "lean_fragment": "fun A => P ∩ convexHull ℝ (A ∪ Q) = A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset is shrinkable if it is a fiber of size at least two in some resolution of this geometry whose base has at least two elements. Thus a shrinkable subset must satisfy $1<|S|<|P|$.",
+      "id": "size-and-fiber-scope",
+      "lean_fragment": "S ⊆ P → 1 < S.ncard → S.ncard < P.ncard →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target encodes shrinkability using the equivalent closed-set removal and replacement conditions of Theorem 3.8 in the source.",
+      "id": "shrinkability-equivalent-closed-set-tests",
+      "lean_fragment": "let shrinkable : Prop :=\n        (∀ G : Set (Fin d → ℝ),\n          closedInGeometry G → G ∩ S ≠ S → closedInGeometry (G \\ S)) ∧\n        (∀ G H : Set (Fin d → ℝ),\n          closedInGeometry G → closedInGeometry H → (G ∩ S).Nonempty →\n          closedInGeometry (G \\ S) → closedInGeometry ((G \\ S) ∪ (H ∩ S)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $r\\in P$, a minimal support for $r$ means a set $C\\subseteq P\\setminus\\{r\\}$ that is inclusion-minimal subject to $r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$.",
+      "id": "minimal-support",
+      "lean_fragment": "let minimalSupport : (Fin d → ℝ) → Set (Fin d → ℝ) → Prop :=\n        fun r C =>\n          C ⊆ P \\ {r} ∧ r ∈ convexHull ℝ (C ∪ Q) ∧\n          ∀ D : Set (Fin d → ℝ), D ⊆ C → D ≠ C → r ∉ convexHull ℝ (D ∪ Q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $S$ is shrinkable if and only if all pairs $(r,C)$ with $C$ a minimal support for $r$ satisfy both requirements:",
+      "id": "criterion-quantification-and-direction",
+      "lean_fragment": "shrinkable ↔\n        ∀ (r : Fin d → ℝ) (C : Set (Fin d → ℝ)), r ∈ P → minimalSupport r C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. If $r\\in S$, either $C\\subseteq S$, or $C\\cap S=\\varnothing$ and $S\\subseteq\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$.",
+      "id": "inside-root-condition",
+      "lean_fragment": "(r ∈ S →\n            (C ⊆ S ∨ (Disjoint C S ∧ S ⊆ convexHull ℝ (C ∪ Q)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. If $r\\notin S$ and $C\\cap S\\ne\\varnothing$, then $C\\cap S=\\{s\\}$ for some $s$, and for every $t\\in S$,\n   $$r\\in\\operatorname{conv}_{\\mathbb R}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q\\bigr).$$",
+      "id": "outside-root-replacement",
+      "lean_fragment": "(r ∉ S → (C ∩ S).Nonempty →\n            ∃ s : Fin d → ℝ, C ∩ S = {s} ∧\n              ∀ t : Fin d → ℝ, t ∈ S →\n                r ∈ convexHull ℝ (((C \\ {s}) ∪ {t}) ∪ Q))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2a6d6c197d52bf9f3da9b216f3c7e4842b0b8e4d",
+  "reading": {
+    "en": {
+      "contribution": "The proposed test examines every inclusion-minimal support of each root. An inside root requires an internal support or a disjoint support generating the entire fiber. An outside root whose support touches the fiber requires a unique intersection point that can be replaced by any fiber point. Both directions of the equivalence are requested.",
+      "credit": "Domenico Cantone, Jean-Paul Doignon, Alfio Giarlotta and Stephen Watson posed the first question of item Seven and proved the closed-set characterization of shrinkability. Kashiwabara, Nakamura and Okamoto provided the earlier affine representation theorem. The minimal-support criterion is prepared for this registration.",
+      "motivation": "Recognize whether a prescribed set of ground points can be a nontrivial fiber using only convex hull incidences of the ground points and the fixed auxiliary point set. This general representation covers arbitrary finite convex geometries.",
+      "statement": "Equip $P$ with the convex geometry whose closed sets are the subsets $A\\subseteq P$ satisfying $P\\cap\\operatorname{conv}_{\\mathbb R}(A\\cup Q)=A$. Characterize the shrinkable subsets of this geometry in terms of $P$ and $Q$. A subset is shrinkable if it is a fiber of size at least two in some resolution of this geometry whose base has at least two elements. Thus a shrinkable subset must satisfy $1<|S|<|P|$.\n\nProve the following geometric criterion for every $S$ in that size range. For each $r\\in P$, a minimal support for $r$ means a set $C\\subseteq P\\setminus\\{r\\}$ that is inclusion-minimal subject to $r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$. Then $S$ is shrinkable if and only if all pairs $(r,C)$ with $C$ a minimal support for $r$ satisfy both requirements:\n\n1. If $r\\in S$, either $C\\subseteq S$, or $C\\cap S=\\varnothing$ and $S\\subseteq\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$.\n2. If $r\\notin S$ and $C\\cap S\\ne\\varnothing$, then $C\\cap S=\\{s\\}$ for some $s$, and for every $t\\in S$,\n   $$r\\in\\operatorname{conv}_{\\mathbb R}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q\\bigr).$$\n\nThe Lean target encodes shrinkability using the equivalent closed-set removal and replacement conditions of Theorem 3.8 in the source.",
+      "title": "Shrinkable subsets of generalized affine convex geometries"
+    },
+    "zh": {
+      "contribution": "拟议判据逐一检验每个根的按包含关系极小的支持。根在纤维内时，支持须完全在纤维内，或与纤维不交且生成整个纤维。根在纤维外而支持与纤维相交时，交点必须唯一，并可由任意纤维点替换。所求为双向等价。",
+      "credit": "Domenico Cantone、Jean-Paul Doignon、Alfio Giarlotta 和 Stephen Watson 提出第六节第七项第一问，并证明了可收缩性的闭集刻画。Kashiwabara、Nakamura 和 Okamoto 提供较早的仿射表示定理。极小支持判据是本次登记拟定的形式。",
+      "motivation": "利用基集点与固定辅助点集的凸包归属关系，判断指定子集能否成为非平凡分解的非平凡纤维。这种广义仿射表示涵盖任意有限凸几何。",
+      "statement": "在 $P$ 上取由下列闭集确定的凸几何：对 $A\\subseteq P$，当且仅当 $P\\cap\\operatorname{conv}_{\\mathbb R}(A\\cup Q)=A$ 时，$A$ 为闭集。用 $P$ 和 $Q$ 刻画该几何的可收缩子集。如果某个分解的基底至少有两个元素，且 $S$ 是该分解中至少含两个点的纤维，就称 $S$ 可收缩。因此，可收缩子集必须满足 $1<|S|<|P|$。\n\n对大小在此范围内的每个 $S$，证明以下几何判据。对任意 $r\\in P$，称 $C\\subseteq P\\setminus\\{r\\}$ 为 $r$ 的极小支持，如果 $r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$，且 $C$ 的任何真子集都不满足这一包含关系。则 $S$ 可收缩，当且仅当对每个 $r\\in P$ 和它的每个极小支持 $C$，下列两条均成立：\n\n1. 如果 $r\\in S$，那么 $C\\subseteq S$，或者 $C\\cap S=\\varnothing$ 且 $S\\subseteq\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$。\n2. 如果 $r\\notin S$ 且 $C\\cap S\\ne\\varnothing$，那么存在 $s$ 使 $C\\cap S=\\{s\\}$，并且对每个 $t\\in S$ 都有\n   $$r\\in\\operatorname{conv}_{\\mathbb R}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q\\bigr).$$\n\nLean 目标采用原文定理 3.8中与可收缩性等价的闭集删除和替换条件。",
+      "title": "广义仿射凸几何中的可收缩子集"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073423-63E8-GeneralizedAffineShrinkabilityCriterion",
+  "review_scope": {
+    "boundary_cases": "The auxiliary set may be empty, and dimension zero or grounds of size one or two are permitted. Candidates of size zero, one or the whole ground cannot be nontrivial fibers by the source definition. An empty support cannot generate a ground root under disjointness.",
+    "correspondence": {
+      "conclusion": "The proposed coordinate test is necessary and sufficient for shrinkability. It requires the inside-root disjunction and the outside-root single-intersection replacement implication for every grounded root and minimal support.",
+      "correspondence": "The frozen statement reproduces the source closure relation and the size restrictions. The published closed-set equivalence encodes the resolution predicate exactly. The remaining formulas spell out a geometric characterization involving only the ground and auxiliary points.",
+      "definitions": "Definitions Three dot One and Three dot Seven define the resolution and shrinkability. Theorem Three dot Eight gives an equivalent closed-set predicate whose two clauses are reproduced in Lean. The target defines minimal supporting sets by inclusion minimality.",
+      "hypotheses": "The source and the Lean target quantify an arbitrary real finite-dimensional coordinate space, finite ground and auxiliary point sets, a nonempty ground disjoint from the hull of the auxiliary points, and each potentially shrinkable proper subset with at least two points.",
+      "reviewer": "site-review-fRhtBknjlatUCKtPcrA9SCCCmgqdpZxR8x8cg5hRVNA",
+      "scope": "The target covers the complete first question of item Seven. The empty auxiliary set specializes to Problem Four dot Seven. The second question in item Seven asks for primitivity of the whole geometry and has its own registered problem number.",
+      "source_statement": "The first question of item Seven in Section Six, printed page twenty-eight of the March 2021 arXiv version, asks to characterize the shrinkable subsets of the convex geometry determined by the two finite point sets in terms of those sets."
+    },
+    "dependencies": "The source representation theorem cited on page twenty-eight and the closed-set equivalence of Theorem Three dot Eight support the encoding. The target imports Mathlib for set operations, cardinalities and real convex hull. Formal elaboration and any proof are reserved for the server and topic CI.",
+    "domains": "All dimensions are natural numbers. Both point sets and all their considered subsets are in the same real coordinate space. The finiteness of the ground gives finiteness of the candidate and supporting subsets.",
+    "nonvacuity": "Three noncollinear points with an empty auxiliary set have nontrivial proper candidates and all subsets closed. Collinear ground points can have minimal supports. Nonempty auxiliary points can generate a whole fiber from a disjoint minimal support.",
+    "preparer": "site-publication-2a6d6c197d52bf9f3da9b216f3c7e4842b0b8e4d",
+    "reviewer": "site-review-fRhtBknjlatUCKtPcrA9SCCCmgqdpZxR8x8cg5hRVNA",
+    "source_sha256": "2817ae069da6fcb9b81275dc0ee17ed9c7d53916d9ff812e7df52209e31ee35a",
+    "target_digest": "7922ee6e78304bf06c4fe17ba24f38348f9ff2be8750f6557c35835e666985c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Domenico Cantone",
+      "Jean-Paul Doignon",
+      "Alfio Giarlotta",
+      "Stephen Watson"
+    ],
+    "locator": "Section Six, Future Work and Open Problems, the first question in item Seven, printed page Twenty-Eight.",
+    "path": "README.md",
+    "prior_credit": "Cantone, Doignon, Giarlotta and Watson posed the question and proved the general closed-set characterization of shrinkability. Kashiwabara, Nakamura and Okamoto supplied the affine representation used in the question. The minimal-support criterion is the formulation prepared for this registration.",
+    "revision": "2a6d6c197d52bf9f3da9b216f3c7e4842b0b8e4d",
+    "sha256": "2817ae069da6fcb9b81275dc0ee17ed9c7d53916d9ff812e7df52209e31ee35a"
+  },
+  "source_digest": "2817ae069da6fcb9b81275dc0ee17ed9c7d53916d9ff812e7df52209e31ee35a",
+  "sources": {
+    "README.md": {
+      "sha256": "2817ae069da6fcb9b81275dc0ee17ed9c7d53916d9ff812e7df52209e31ee35a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (P Q : Set (Fin d → ℝ)),\n    P.Finite → Q.Finite → P.Nonempty → Disjoint P (convexHull ℝ Q) →\n    ∀ S : Set (Fin d → ℝ), S ⊆ P → 1 < S.ncard → S.ncard < P.ncard →\n      let closedInGeometry : Set (Fin d → ℝ) → Prop :=\n        fun A => P ∩ convexHull ℝ (A ∪ Q) = A\n      let shrinkable : Prop :=\n        (∀ G : Set (Fin d → ℝ),\n          closedInGeometry G → G ∩ S ≠ S → closedInGeometry (G \\ S)) ∧\n        (∀ G H : Set (Fin d → ℝ),\n          closedInGeometry G → closedInGeometry H → (G ∩ S).Nonempty →\n          closedInGeometry (G \\ S) → closedInGeometry ((G \\ S) ∪ (H ∩ S)))\n      let minimalSupport : (Fin d → ℝ) → Set (Fin d → ℝ) → Prop :=\n        fun r C =>\n          C ⊆ P \\ {r} ∧ r ∈ convexHull ℝ (C ∪ Q) ∧\n          ∀ D : Set (Fin d → ℝ), D ⊆ C → D ≠ C → r ∉ convexHull ℝ (D ∪ Q)\n      shrinkable ↔\n        ∀ (r : Fin d → ℝ) (C : Set (Fin d → ℝ)), r ∈ P → minimalSupport r C →\n          (r ∈ S →\n            (C ⊆ S ∨ (Disjoint C S ∧ S ⊆ convexHull ℝ (C ∪ Q)))) ∧\n          (r ∉ S → (C ∩ S).Nonempty →\n            ∃ s : Fin d → ℝ, C ∩ S = {s} ∧\n              ∀ t : Fin d → ℝ, t ∈ S →\n                r ∈ convexHull ℝ (((C \\ {s}) ∪ {t}) ∪ Q))\n",
+    "state": "preparing",
+    "target_digest": "7922ee6e78304bf06c4fe17ba24f38348f9ff2be8750f6557c35835e666985c4"
+  },
+  "target_id": "proposition"
+}
