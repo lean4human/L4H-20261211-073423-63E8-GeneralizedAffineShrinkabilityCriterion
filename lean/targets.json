@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073423-63E8-GeneralizedAffineShrinkabilityCriterion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Equip $P$ with the convex geometry whose closed sets are the subsets $A\\subseteq P$ satisfying $P\\cap\\operatorname{conv}_{\\mathbb R}(A\\cup Q)=A$. Characterize the shrinkable subsets of this geometry in terms of $P$ and $Q$. A subset is shrinkable if it is a fiber of size at least two in some resolution of this geometry whose base has at least two elements. Thus a shrinkable subset must satisfy $1<|S|<|P|$.\n\nProve the following geometric criterion for every $S$ in that size range. For each $r\\in P$, a minimal support for $r$ means a set $C\\subseteq P\\setminus\\{r\\}$ that is inclusion-minimal subject to $r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$. Then $S$ is shrinkable if and only if all pairs $(r,C)$ with $C$ a minimal support for $r$ satisfy both requirements:\n\n1. If $r\\in S$, either $C\\subseteq S$, or $C\\cap S=\\varnothing$ and $S\\subseteq\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$.\n2. If $r\\notin S$ and $C\\cap S\\ne\\varnothing$, then $C\\cap S=\\{s\\}$ for some $s$, and for every $t\\in S$,\n   $$r\\in\\operatorname{conv}_{\\mathbb R}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q\\bigr).$$\n\nThe Lean target encodes shrinkability using the equivalent closed-set removal and replacement conditions of Theorem 3.8 in the source.",
+          "title": "Shrinkable subsets of generalized affine convex geometries",
+          "value": "The criterion decides whether a specified subset can be a nontrivial fiber using convex-hull incidences of the ground points and auxiliary points. It covers the case in which points outside the fiber generate the whole fiber."
+        },
+        "zh": {
+          "statement": "在 $P$ 上取由下列闭集确定的凸几何：对 $A\\subseteq P$，当且仅当 $P\\cap\\operatorname{conv}_{\\mathbb R}(A\\cup Q)=A$ 时，$A$ 为闭集。用 $P$ 和 $Q$ 刻画该几何的可收缩子集。如果某个分解的基底至少有两个元素，且 $S$ 是该分解中至少含两个点的纤维，就称 $S$ 可收缩。因此，可收缩子集必须满足 $1<|S|<|P|$。\n\n对大小在此范围内的每个 $S$，证明以下几何判据。对任意 $r\\in P$，称 $C\\subseteq P\\setminus\\{r\\}$ 为 $r$ 的极小支持，如果 $r\\in\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$，且 $C$ 的任何真子集都不满足这一包含关系。则 $S$ 可收缩，当且仅当对每个 $r\\in P$ 和它的每个极小支持 $C$，下列两条均成立：\n\n1. 如果 $r\\in S$，那么 $C\\subseteq S$，或者 $C\\cap S=\\varnothing$ 且 $S\\subseteq\\operatorname{conv}_{\\mathbb R}(C\\cup Q)$。\n2. 如果 $r\\notin S$ 且 $C\\cap S\\ne\\varnothing$，那么存在 $s$ 使 $C\\cap S=\\{s\\}$，并且对每个 $t\\in S$ 都有\n   $$r\\in\\operatorname{conv}_{\\mathbb R}\\bigl((C\\setminus\\{s\\})\\cup\\{t\\}\\cup Q\\bigr).$$\n\nLean 目标采用原文定理 3.8中与可收缩性等价的闭集删除和替换条件。",
+          "title": "广义仿射凸几何中的可收缩子集",
+          "value": "判据通过基集与辅助点集的凸包归属关系，确定指定子集能否成为非平凡纤维。它也涵盖纤维外的点生成整个纤维的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Domenico Cantone",
+          "Jean-Paul Doignon",
+          "Alfio Giarlotta",
+          "Stephen Watson"
+        ],
+        "locator": "Section Six, Future Work and Open Problems, the first question in item Seven, printed page Twenty-Eight.",
+        "path": "README.md",
+        "prior_credit": "Cantone, Doignon, Giarlotta and Watson posed the question and proved the general closed-set characterization of shrinkability. Kashiwabara, Nakamura and Okamoto supplied the affine representation used in the question. The minimal-support criterion is the formulation prepared for this registration.",
+        "revision": "2a6d6c197d52bf9f3da9b216f3c7e4842b0b8e4d",
+        "sha256": "2817ae069da6fcb9b81275dc0ee17ed9c7d53916d9ff812e7df52209e31ee35a"
+      },
+      "state": "preparing",
+      "target_digest": "7922ee6e78304bf06c4fe17ba24f38348f9ff2be8750f6557c35835e666985c4"
+    }
+  }
 }
